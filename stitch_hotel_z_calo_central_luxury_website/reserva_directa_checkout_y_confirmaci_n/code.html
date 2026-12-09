@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva Directa — Checkout y Confirmación | Hotel Zócalo Central</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B55434',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9D4224',
+        'secondary': '#24382E',
+        'on-secondary': '#F6F3EC',
+        'surface': '#F6F3EC',
+        'on-surface': '#181715',
+        'surface-elevated': '#EDE8DD',
+        'on-surface-elevated': '#181715',
+        'surface-dark': '#161615',
+        'on-surface-dark': '#F6F3EC',
+        'ink-secondary': '#57534A',
+        'ink-dark-muted': '#C9C6C0',
+        'outline': '#DCD6C8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '300' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'mono-xs': ['10px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- CONTEXTUAL TASK-FLOW HEADER -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Back Link & Brand Mark -->
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../home/HotelZocaloCentral.html" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface hover:text-primary-hover transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          <span>Volver al Hotel</span>
+        </a>
+        <span class="hidden sm:inline-block h-6 w-px bg-outline" aria-hidden="true"></span>
+        <div class="hidden sm:flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 border border-on-surface flex items-center justify-center rounded-sm bg-surface">
+            <span class="font-display text-body-lg leading-none">ZC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-lg" class="font-headline text-body-lg text-on-surface leading-none">Hotel Zócalo Central</span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary mt-0.5">RESERVA WEB DIRECTA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Step Progress -->
+      <nav aria-label="Progreso de reserva" class="hidden md:flex items-center gap-gutter-md font-mono text-mono-xs uppercase">
+        <span class="text-ink-secondary">01. Selección</span>
+        <span class="text-outline" aria-hidden="true">/</span>
+        <button id="step-checkout-indicator" type="button" onclick="showCheckoutView()" class="text-on-surface font-medium underline underline-offset-4">
+          02. Datos y Pago
+        </button>
+        <span class="text-outline" aria-hidden="true">/</span>
+        <button id="step-confirm-indicator" type="button" onclick="showConfirmationView()" class="text-ink-secondary hover:text-on-surface transition-colors duration-state-change">
+          03. Confirmación
+        </button>
+      </nav>
+
+      <!-- Right: Concierge Direct Support -->
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">lock</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary hidden sm:inline">CHECKOUT ENCRIPTADO SSL</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg lg:px-page-margin py-section-sm">
+
+    <!-- VIEW 1: DIRECT BOOKING CHECKOUT -->
+    <section id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Guest Details & Payment Form (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-lg">
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+            PASO 02 DE 03 · TARIFA WEB DIRECTA GARANTIZADA
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Finaliza tu reserva directa
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">
+            Sin cargos ocultos ni intermediarios. Incluye desayuno diario en Balcón del Zócalo y acceso 24 horas a Café Central.
+          </p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); showConfirmationView();" class="flex flex-col gap-gutter-xl">
+          <!-- Block 1: Datos del Huésped -->
+          <div class="border border-outline rounded-sm bg-surface p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">1. Datos del Huésped Titular</h2>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">CAMPOS REQUERIDOS *</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="guest-name" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Nombre Completo *</label>
+                <input id="guest-name" type="text" required value="Sofía Mendoza Villalobos" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface focus:border-on-surface focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="guest-email" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Correo Electrónico *</label>
+                <input id="guest-email" type="email" required value="sofia.mendoza@estudio-mx.com" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface focus:border-on-surface focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="guest-phone" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Teléfono / WhatsApp *</label>
+                <input id="guest-phone" type="tel" required value="+52 55 4192 8304" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="guest-arrival" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Hora Estimada de Llegada</label>
+                <select id="guest-arrival" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface focus:border-on-surface focus:ring-0">
+                  <option>15:00 — 17:00 (Check-in estándar)</option>
+                  <option>17:00 — 20:00</option>
+                  <option>Después de las 20:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="guest-notes" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Solicitudes Especiales (Opcional)</label>
+              <input id="guest-notes" type="text" value="Preferencia por piso alto con vista directa a la Catedral Metropolitana" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface focus:border-on-surface focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Block 2: Método de Pago (Segmented Card Inputs) -->
+          <div class="border border-outline rounded-sm bg-surface p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">2. Método de Pago</h2>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">VISA · MASTERCARD · AMEX</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="card-holder" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Titular de la Tarjeta *</label>
+                <input id="card-holder" type="text" required value="SOFIA MENDOZA VILLALOBOS" class="bg-surface border border-outline rounded-sm px-3 py-2.5 font-body text-body-md text-on-surface focus:border-on-surface focus:ring-0">
+              </div>
+
+              <!-- Segmented Card Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 border border-outline rounded-sm divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
+                <div class="sm:col-span-6 p-3 flex flex-col gap-1">
+                  <label for="card-number" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Número de Tarjeta *</label>
+                  <input id="card-number" type="text" required value="4532 •••• •••• 8910" class="w-full bg-transparent border-0 p-0 font-mono text-body-md text-on-surface tabular-nums focus:ring-0">
+                </div>
+                <div class="sm:col-span-3 p-3 flex flex-col gap-1">
+                  <label for="card-expiry" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">Expiración *</label>
+                  <input id="card-expiry" type="text" required value="08/29" class="w-full bg-transparent border-0 p-0 font-mono text-body-md text-on-surface tabular-nums focus:ring-0">
+                </div>
+                <div class="sm:col-span-3 p-3 flex flex-col gap-1">
+                  <label for="card-cvv" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">CVV *</label>
+                  <input id="card-cvv" type="password" required value="482" class="w-full bg-transparent border-0 p-0 font-mono text-body-md text-on-surface tabular-nums focus:ring-0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Signal & Cancellation Policy -->
+            <div class="bg-surface-elevated border border-outline rounded-sm p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-lg mt-0.5" aria-hidden="true">verified_user</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+                <strong class="text-on-surface font-medium">Cancelación flexible:</strong> Modifica o cancela sin costo hasta 48 horas antes de tu llegada (10 Dic, 15:00 h). Transacción protegida con cifrado bancario.
+              </p>
+            </div>
+          </div>
+
+          <!-- Submit Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+              CARGO ÚNICO EN PESOS MEXICANOS (MXN)
+            </span>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md">Confirmar y Pagar $14,550 MXN →</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Sticky Reservation Summary (5 cols) -->
+      <aside class="lg:col-span-5 bg-surface-elevated border border-outline rounded-sm overflow-hidden">
+        <div class="aspect-[16/10] w-full overflow-hidden border-b border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiB9IeFq1pzwGG9ghrbZh5pszS9V6ZS4cUds9vSS8Yv4VbBpi81NBIxEZjuHxVpsVJeIPgnCpSHTkIXB5OD2tRqJJvTMOeALDfr56w8gCaTxfjcjmq2qq5jcz24PG8RJA3dsWc9ZY-zQ4m-eYyzTM-wFXfjw-SItCMQgI3jeoC59ElVph-hKxTfg89diZaTjkhr5brAB26_krLVHUJslAKcezzsTPox0dm2eg_V15qBPZnOcqz_1-M2ur2" alt="Jr. Suite King con Vista al Zócalo" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline pb-gutter-md">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+              40.24 M² · MÁX. 2 PERSONAS · VISTA AL ZÓCALO
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Jr. Suite King con Vista al Zócalo
+            </h2>
+          </div>
+
+          <!-- Dates & Guests Grid -->
+          <div class="grid grid-cols-2 border border-outline rounded-sm divide-x divide-outline bg-surface">
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">LLEGADA</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums">12 Dic 2026</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ink-secondary">15:00 h</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">SALIDA</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums">15 Dic 2026</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ink-secondary">12:00 h</span>
+            </div>
+          </div>
+
+          <!-- Direct Booking Benefits -->
+          <div class="flex flex-col gap-gutter-sm border-b border-outline pb-gutter-md">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">INCLUIDO EN TU RESERVA DIRECTA</span>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-base" aria-hidden="true">check</span>
+                <span>Desayuno diario en terraza Balcón del Zócalo</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-base" aria-hidden="true">check</span>
+                <span>Acceso 24/7 a Café Central (Deli Inclusive)</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-base" aria-hidden="true">check</span>
+                <span>Bicicletas en cortesía y Wi-Fi de alta velocidad</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-body text-body-sm text-ink-secondary">
+              <span>3 noches × $4,850 MXN</span>
+              <span class="tabular-nums text-on-surface">$14,550 MXN</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm text-ink-secondary">
+              <span>Impuestos (IVA 16% + ISH 3.5%)</span>
+              <span class="text-on-surface">Incluidos</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm text-ink-secondary">
+              <span>Desayuno &amp; Café Central 24h</span>
+              <span class="text-secondary font-medium">Cortesía ($0 MXN)</span>
+            </div>
+            <div class="pt-gutter-md mt-gutter-xs border-t border-outline flex items-baseline justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Total a pagar</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$14,550 MXN</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: PAYMENT CONFIRMATION STATE -->
+    <section id="confirmation-view" class="hidden max-w-4xl mx-auto flex flex-col gap-gutter-xl py-gutter-lg">
+      <div class="bg-surface border border-outline rounded-sm p-gutter-xl lg:p-page-margin flex flex-col gap-gutter-xl">
+        <!-- Status Header -->
+        <div class="flex flex-col gap-gutter-md border-b border-outline pb-gutter-xl">
+          <div class="inline-flex items-center gap-gutter-sm self-start bg-secondary text-on-secondary px-gutter-md py-1.5 rounded-sm font-mono text-mono-xs uppercase">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+            <span>PAGO APROBADO · FOLIO #ZC-2026-8419</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Tu estancia frente al Zócalo está confirmada
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary max-w-2xl text-pretty">
+            Hemos enviado el comprobante fiscal y pase de check-in prioritario a <strong class="text-on-surface font-medium">sofia.mendoza@estudio-mx.com</strong>. Nuestro equipo de Concierge te espera en Av. 5 de Mayo 61.
+          </p>
+        </div>
+
+        <!-- 4-Column Confirmation Summary Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline rounded-sm divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface-elevated">
+          <div class="p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">CHECK-IN</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums">12 Dic 2026</span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ink-secondary">A partir de 15:00 h</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">CHECK-OUT</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums">15 Dic 2026</span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ink-secondary">Hasta las 12:00 h</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">HABITACIÓN</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Jr. Suite King</span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ink-secondary">Vista al Zócalo · 2 Adultos</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">TOTAL PAGADO</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums">$14,550 MXN</span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary">Visa •••• 8910</span>
+          </div>
+        </div>
+
+        <!-- Actions & Concierge -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="https://wa.me/525528594982" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary hover:bg-on-surface text-on-secondary px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Coordinar Llegada por WhatsApp →</span>
+            </a>
+            <button type="button" onclick="showCheckoutView()" class="inline-flex items-center justify-center border border-outline bg-surface hover:bg-surface-elevated text-on-surface px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md">Volver al Checkout</span>
+            </button>
+          </div>
+          <a href="../home/HotelZocaloCentral.html" data-design-text-token="label-md" class="font-label text-label-md text-primary-hover hover:text-on-surface underline underline-offset-4 transition-colors duration-state-change">
+            Explorar Balcón del Zócalo →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-outline bg-surface py-gutter-lg">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-mono text-mono-xs uppercase text-ink-secondary">
+      <span>HOTEL ZÓCALO CENTRAL · AV. 5 DE MAYO 61, CENTRO HISTÓRICO, CDMX</span>
+      <span>CONCIERGE DIRECTO 24/7: +52 55 2859 4982</span>
+    </div>
+  </footer>
+
+  <script>
+    function showConfirmationView() {
+      document.getElementById('checkout-view').classList.add('hidden');
+      document.getElementById('confirmation-view').classList.remove('hidden');
+      var cBtn = document.getElementById('step-checkout-indicator');
+      var fBtn = document.getElementById('step-confirm-indicator');
+      cBtn.className = 'text-ink-secondary hover:text-on-surface transition-colors duration-state-change';
+      fBtn.className = 'text-on-surface font-medium underline underline-offset-4';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showCheckoutView() {
+      document.getElementById('confirmation-view').classList.add('hidden');
+      document.getElementById('checkout-view').classList.remove('hidden');
+      var cBtn = document.getElementById('step-checkout-indicator');
+      var fBtn = document.getElementById('step-confirm-indicator');
+      cBtn.className = 'text-on-surface font-medium underline underline-offset-4';
+      fBtn.className = 'text-ink-secondary hover:text-on-surface transition-colors duration-state-change';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+
+</body></html>

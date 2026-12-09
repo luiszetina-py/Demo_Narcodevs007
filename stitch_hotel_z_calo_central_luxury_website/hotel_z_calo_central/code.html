@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Zócalo Central — Centro Histórico, Ciudad de México</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B55434',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9D4224',
+        'secondary': '#24382E',
+        'on-secondary': '#F6F3EC',
+        'surface': '#F6F3EC',
+        'on-surface': '#181715',
+        'surface-elevated': '#EDE8DD',
+        'on-surface-elevated': '#181715',
+        'surface-dark': '#161615',
+        'on-surface-dark': '#F6F3EC',
+        'ink-secondary': '#57534A',
+        'ink-dark-muted': '#C9C6C0',
+        'outline': '#DCD6C8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '300' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'mono-xs': ['10px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. EDITORIAL NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Monogram & Wordmark -->
+      <a href="#inicio" class="flex items-center gap-gutter-md group">
+        <div class="w-10 h-10 border border-on-surface flex items-center justify-center rounded-sm bg-surface group-hover:bg-on-surface group-hover:text-surface transition-colors duration-state-change">
+          <span class="font-display text-headline-sm tracking-tight leading-none">ZC</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">Hotel Zócalo Central</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary mt-1">CIUDAD DE MÉXICO · CENTRO HISTÓRICO</span>
+        </div>
+      </a>
+
+      <!-- Center: Horizontal Navigation Links -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#habitaciones" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary-hover transition-colors duration-state-change">Habitaciones</a>
+        <a href="#gastronomia" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary-hover transition-colors duration-state-change">Gastronomía</a>
+        <a href="#eventos" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary-hover transition-colors duration-state-change">Eventos</a>
+        <a href="#ubicacion" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary-hover transition-colors duration-state-change">Ubicación</a>
+      </nav>
+
+      <!-- Right: Language Switcher + Primary CTA -->
+      <div class="flex items-center gap-gutter-lg">
+        <div class="hidden sm:flex items-center gap-1.5 font-mono text-mono-sm uppercase text-ink-secondary">
+          <button type="button" class="text-on-surface font-medium underline underline-offset-4">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="text-ink-secondary hover:text-on-surface transition-colors duration-state-change">EN</button>
+        </div>
+        <!-- COMPONENT: button-primary -->
+        <a href="#reservar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-md">Reservar Ahora</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 2. ARCHITECTURAL HERO + DIRECT BOOKING BAR -->
+    <section class="relative w-full min-h-[760px] flex flex-col justify-end border-b border-outline">
+      <!-- Full-bleed Architectural Photograph -->
+      <div class="absolute inset-0 z-0 overflow-hidden bg-surface-dark">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW5lu29k2hyi7y84TdPCNoIPwemn2dJKKgm8GEx0lW2bcIJ-kYQM987pYmWh_NTOu7k4JIco8bTRXqN42qZ6g_vGI5SXIKH8vT5Ti3ldSzlCcOwA3AV2DaKqDsA74TRoqdS8LHSrtcWQpV40INoD-nrwz9HKomEQIpZ2x6MOw2cwUO005lmdoLFrxsUqJUTzm_hfTUmvzkj9DXb6TR-qHcQ30zv1WrPq6O65hc8x-SQKTNFDpD2-5gaq4aMw" alt="Fachada neoclásica de 1890 y terraza panorámica de Hotel Zócalo Central frente al Zócalo y la Catedral Metropolitana al atardecer" class="w-full h-full object-cover object-center">
+        <!-- Contrast Protection Scrim (Left & Bottom) -->
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(18,18,17,0.82) 0%, rgba(18,18,17,0.48) 52%, rgba(18,18,17,0.12) 100%), linear-gradient(180deg, rgba(18,18,17,0.05) 35%, rgba(18,18,17,0.78) 100%);" aria-hidden="true"></div>
+      </div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-gutter-lg lg:px-page-margin pt-section-lg pb-gutter-xl flex flex-col gap-section-sm">
+        <!-- Left-Aligned Editorial Overlay Copy -->
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-dark/90 tracking-widest">
+            19.4338° N, 99.1345° W — CENTRO HISTÓRICO, CDMX
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-primary text-balance">
+            Hospitalidad mexicana y arquitectura neoclásica frente al corazón del Zócalo capitalino
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-dark/90 max-w-2xl text-pretty">
+            105 habitaciones en un edificio histórico de 1890, cocina de autor en Balcón del Zócalo y Café Central 24 horas incluido en tu estancia.
+          </p>
+        </div>
+
+        <!-- Anchored Bottom Direct Booking Ribbon -->
+        <div id="reservar" class="flex flex-col gap-gutter-sm">
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;booking-feedback&#39;).classList.remove(&#39;hidden&#39;);" class="bg-surface border border-outline rounded-sm grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-outline">
+            <!-- Field 1: LLEGADA — SALIDA -->
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md flex flex-col justify-center gap-1">
+              <label for="booking-dates" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">LLEGADA — SALIDA</label>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <input id="booking-dates" type="text" value="12 Dic → 15 Dic" class="w-full bg-transparent border-0 p-0 font-body text-body-md font-medium text-on-surface focus:ring-0 tabular-nums">
+                <span class="material-symbols-outlined text-ink-secondary text-lg" aria-hidden="true">calendar_today</span>
+              </div>
+            </div>
+
+            <!-- Field 2: HUÉSPEDES -->
+            <div class="md:col-span-3 px-gutter-lg py-gutter-md flex flex-col justify-center gap-1">
+              <label for="booking-guests" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">HUÉSPEDES</label>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <select id="booking-guests" class="w-full bg-transparent border-0 p-0 font-body text-body-md font-medium text-on-surface focus:ring-0">
+                  <option>2 Adultos, 1 Habitación</option>
+                  <option>1 Adulto, 1 Habitación</option>
+                  <option>4 Adultos, 2 Habitaciones</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Field 3: CÓDIGO PROMOCIONAL -->
+            <div class="md:col-span-2 px-gutter-lg py-gutter-md flex flex-col justify-center gap-1">
+              <label for="booking-promo" data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">CÓDIGO PROMOCIONAL</label>
+              <input id="booking-promo" type="text" placeholder="Opcional" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-ink-secondary/70 focus:ring-0">
+            </div>
+
+            <!-- Field 4: Solid #B55434 CTA Block -->
+            <div class="md:col-span-3 flex">
+              <button type="submit" class="w-full h-full min-h-[64px] bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-md font-label text-label-md flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Consultar Disponibilidad →</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="booking-feedback" class="hidden bg-secondary text-on-secondary px-gutter-lg py-2.5 rounded-sm font-mono text-mono-xs uppercase flex items-center justify-between">
+            <span>TARIFAS DIRECTAS DISPONIBLES PARA 12 DIC → 15 DIC · DESAYUNO Y CAFÉ CENTRAL 24H INCLUIDOS</span>
+            <button type="button" onclick="this.parentElement.classList.add(&#39;hidden&#39;)" class="underline ml-4">Cerrar</button>
+          </div>
+
+          <!-- Micro-benefit strip directly beneath booking bar -->
+          <p data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-on-surface-dark/90 pt-1">
+            BENEFICIO WEB DIRECTA: MEJOR TARIFA GARANTIZADA · DESAYUNO Y CAFÉ CENTRAL 24H INCLUIDOS · CANCELACIÓN FLEXIBLE
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEY METRICS & STRATEGIC VALUE STRIP -->
+    <section class="bg-surface border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline border-x border-outline">
+          <!-- Col 1 -->
+          <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums leading-none">105</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+              Habitaciones y suites en edificio neoclásico de 1890
+            </p>
+          </div>
+          <!-- Col 2 -->
+          <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums leading-none">24/7</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+              Acceso en cortesía a Café Central con concepto Deli Inclusive
+            </p>
+          </div>
+          <!-- Col 3 -->
+          <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums leading-none">100</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+              Invitados en Salón Catedral y terraza con vista al Zócalo
+            </p>
+          </div>
+          <!-- Col 4 -->
+          <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums leading-none">1 Min</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+              A pie de la Plaza de la Constitución, Catedral y Palacio Nacional
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HABITACIONES & SUITES SHOWCASE -->
+    <section id="habitaciones" class="bg-surface py-section-lg border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-section-sm">
+        <!-- Section Header with Left Serif Title & Right Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="max-w-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">ESTANCIA &amp; ARQUITECTURA INTERIOR</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Arquitectura histórica y descanso contemporáneo
+            </h2>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Filtrar habitaciones" class="inline-flex flex-wrap border border-outline rounded-sm divide-x divide-outline bg-surface">
+              <button role="tab" type="button" data-room-filter="todas" aria-selected="true" class="room-tab px-gutter-lg py-2.5 bg-on-surface text-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Todas</span>
+              </button>
+              <button role="tab" type="button" data-room-filter="estandar" aria-selected="false" class="room-tab px-gutter-lg py-2.5 bg-surface text-ink-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Estándar</span>
+              </button>
+              <button role="tab" type="button" data-room-filter="deluxe" aria-selected="false" class="room-tab px-gutter-lg py-2.5 bg-surface text-ink-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Deluxe</span>
+              </button>
+              <button role="tab" type="button" data-room-filter="suites" aria-selected="false" class="room-tab px-gutter-lg py-2.5 bg-surface text-ink-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Jr. Suites</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Architectural Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-stretch">
+          <!-- Card 1: Habitación Deluxe King -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-room-category="deluxe" class="room-card flex flex-col h-full bg-surface border border-outline rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] w-full overflow-hidden border-b border-outline bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZv662PpNs429bP8pbb6kJMTcnoYtw5wsPye0EaNOl0onoOgw4jOCHaZm_N2F1kLxFcPoKM7mqpCqnBQ_smo-6uQMRzL3qqGPcIGAZv3V7EEfEMw3DxHFRRA6j9Dj2cbqcIqvWuEdO42e5AVO82m_YqAQcpQISihU19Co00wdkEyBcjFO2WGspJ07uZUpWlHVWIazlVMOsiCBNxjIe3pOWE4PcqXmagdJj5s5Lw4Zmab_Ft-D4H85le2c" alt="Habitación Deluxe King con techos altos, suelos de madera y vista hacia Avenida 5 de Mayo" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-gutter-lg gap-gutter-sm">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+                31.42 M² · MÁX. 2 PERSONAS · VISTA A 5 DE MAYO
+              </span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Habitación Deluxe King
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary flex-1 text-pretty">
+                Techos altos, suelos de madera y luz natural sobre Avenida 5 de Mayo con cama King y diseño contemporáneo.
+              </p>
+              <footer class="pt-gutter-md mt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Desde $3,515 MXN / noche</span>
+                <a href="#reservar" data-design-text-token="label-md" class="font-label text-label-md text-primary-hover hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Explorar →</a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: Jr. Suite King con Vista al Zócalo (Featured) -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-room-category="suites" class="room-card flex flex-col h-full bg-surface border border-outline rounded-sm overflow-hidden">
+            <div class="relative aspect-[4/3] w-full overflow-hidden border-b border-outline bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiB9IeFq1pzwGG9ghrbZh5pszS9V6ZS4cUds9vSS8Yv4VbBpi81NBIxEZjuHxVpsVJeIPgnCpSHTkIXB5OD2tRqJJvTMOeALDfr56w8gCaTxfjcjmq2qq5jcz24PG8RJA3dsWc9ZY-zQ4m-eYyzTM-wFXfjw-SItCMQgI3jeoC59ElVph-hKxTfg89diZaTjkhr5brAB26_krLVHUJslAKcezzsTPox0dm2eg_V15qBPZnOcqz_1-M2ur2" alt="Jr. Suite King con Vista al Zócalo, detalles artesanales y ventanales frente a la Plaza de la Constitución" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-xs" class="absolute top-gutter-md left-gutter-md bg-secondary text-on-secondary px-gutter-sm py-1 rounded-sm font-mono text-mono-xs uppercase">
+                MÁS SOLICITADA
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 p-gutter-lg gap-gutter-sm">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+                40.24 M² · MÁX. 2 PERSONAS · VISTA AL ZÓCALO
+              </span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Jr. Suite King con Vista al Zócalo
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary flex-1 text-pretty">
+                Amplio refugio de calma con vistas privilegiadas a la Plaza de la Constitución, cafetera espresso y detalles artesanales.
+              </p>
+              <footer class="pt-gutter-md mt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Desde $4,850 MXN / noche</span>
+                <a href="#reservar" data-design-text-token="label-md" class="font-label text-label-md text-primary-hover hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Explorar →</a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Jr. Suite Doble con Vista al Zócalo -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-room-category="suites" class="room-card flex flex-col h-full bg-surface border border-outline rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] w-full overflow-hidden border-b border-outline bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEzuhsJugNHbDTmnMkXD9X-CUBu4kSBUyf_dvSqIdJX4yZDGPsFMLztBuPfT5iFw2XGN6yUlADPJsSudnpf4a0w4Z2gRsvZwAxEgMs65tefqaX8v6OgT_GTOZlnwQsJvEZI2ROXjPdl7A4wgjzheRFJ-e0qU2azgq-1bsJ9SRdirCe33GfQw7SuBA5QQMJ-sNiRWOWVDkbN_XW5cg5whjvGEExg8oizq26RKItgr8P4Y8yF9xIAuEvVGMTbfM" alt="Jr. Suite Doble con dos camas matrimoniales, sala de estar y vista directa al Zócalo" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-gutter-lg gap-gutter-sm">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+                44.69 M² · MÁX. 4 PERSONAS · VISTA AL ZÓCALO
+              </span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Jr. Suite Doble con Vista al Zócalo
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary flex-1 text-pretty">
+                Nuestra suite de mayor amplitud con dos camas matrimoniales, sala de estar y panorámica directa al corazón histórico.
+              </p>
+              <footer class="pt-gutter-md mt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Desde $5,350 MXN / noche</span>
+                <a href="#reservar" data-design-text-token="label-md" class="font-label text-label-md text-primary-hover hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Explorar →</a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DARK EDITORIAL SECTION — GASTRONOMÍA & EXPERIENCIAS -->
+    <section id="gastronomia" class="bg-surface-dark text-on-surface-dark py-section-lg border-b border-ink-secondary/30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-section-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-ink-secondary/40 pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted">MESA, TERRAZA &amp; HOSPITALIDAD 24 HORAS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface-dark">
+              Gastronomía de autor y experiencias en el Centro
+            </h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-ink-dark-muted">BALCÓN DEL ZÓCALO · CAFÉ CENTRAL</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Left Card: Balcón del Zócalo -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full bg-surface-dark border border-ink-secondary/40 rounded-sm overflow-hidden">
+            <div class="aspect-[16/10] w-full overflow-hidden border-b border-ink-secondary/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRzWFK4b4wjktIJ4X4flSLtm-JSq_FAwxTnMA9OPletvRPhKiBXhl_eSwm5fpdCIwkCiB0y87PZOy8qgJqM7UnKuCImF__3SWti5f1c1x0YfVW73XDO-83dh0TRsdVMrYV19i08Jvh1Enxlz987aD9YC_wYwTjiedhaZJmu9h4-asW5jE6hSN3DDts1ejS6KC9wgRwL4eir0n-DMO0SMMmtE2azuXYAJLV-fRk1rMgWqJgzf_eqByDVR_d2ftA" alt="Mesa en la terraza de Balcón del Zócalo con platillo de autor y vista nocturna a la Catedral Metropolitana" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-xl flex flex-col flex-1 gap-gutter-md">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted">
+                COCINA MEXICANA CONTEMPORÁNEA · TERRAZA
+              </span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface-dark">
+                Balcón del Zócalo
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-dark-muted flex-1 text-pretty">
+                La propuesta de autor del chef Pepe Salinas y su exclusivo Taco Tasting Room en una terraza icónica frente a la Catedral Metropolitana y el Palacio Nacional.
+              </p>
+              <footer class="pt-gutter-sm">
+                <a href="#whatsapp-concierge" class="inline-flex items-center justify-center border border-on-surface-dark/50 text-on-surface-dark hover:bg-on-surface-dark hover:text-surface-dark px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Reservar Mesa</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Right Card: Café Central & Experiencias -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full bg-surface-dark border border-ink-secondary/40 rounded-sm overflow-hidden">
+            <div class="aspect-[16/10] w-full overflow-hidden border-b border-ink-secondary/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgwZlxMj0EXXqy_ous7ah_Z3QyyIzSU0-Hoe6ib7u6FfPoHhaPMDqxrf3zaocEAtaH-fmSDiSB4w6AWcaqaCLkx9BKYVr6XegLxKiEBPcxjKqHiHVupYGWYr1E8mzXlqr-p27GhEPTm4GytPhj7GsW-OqvTdNTMmRm8Q4xvzRiXbfewTDVamETfvj2r9BDvawRr52qdNiCSUu4PWJk8awEphEydABZE7XgYijyzzf-oKvzmf1ZfCUBqTKpJww" alt="Café Central 24 horas con café mexicano recién molido y panadería artesanal en barra de piedra" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-xl flex flex-col flex-1 gap-gutter-md">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted">
+                DELI INCLUSIVE 24/7 &amp; RECORRIDOS URBANOS
+              </span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface-dark">
+                Café Central &amp; Experiencias
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-dark-muted flex-1 text-pretty">
+                Botanas, café, bebidas y alimentos en cortesía las 24 horas en Café Central, además de bicicletas gratuitas y recorridos curados por el Centro Histórico.
+              </p>
+              <footer class="pt-gutter-sm">
+                <a href="#whatsapp-concierge" class="inline-flex items-center justify-center border border-on-surface-dark/50 text-on-surface-dark hover:bg-on-surface-dark hover:text-surface-dark px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Conocer Más</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECONDARY CONVERSION SECTION — EVENTOS, BODAS & REUNIONES -->
+    <section id="eventos" class="bg-surface-elevated border-b border-outline">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
+        <!-- Left Column (50%): Architectural Photograph -->
+        <div class="min-h-[460px] lg:min-h-[640px] border-b lg:border-b-0 lg:border-r border-outline overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZozvIOhO2t8QdAfh5WToYkuH3KHHj6PvsKXPP1Lpcnnj-NjKY1duVD5JSoBNmMUM9734t707-vL1OcQr_Z9f_7sgc5-Hsl_PIQ7Sbxl4trzfuVWl44jKrR6xaxFh5XoPC3-Ahbww1BbtPESZNwWEtuTVrfxpQcgDVj1yGdYxbx0YqQtg5lTyqu6vLlmw0ax979A46IjJrMjhTIv8NSfIrCTFBBknx-kEJaeyCynxxQVOPZib1DW8EbZT5s0SmBQ" alt="Salón Catedral y terraza panorámica montada para celebración nocturna frente al Zócalo iluminado" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Right Column (50%): Editorial Copy & Specification List -->
+        <div class="px-gutter-lg py-section-md lg:p-page-margin flex flex-col justify-center gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+              EVENTOS PRIVADOS &amp; CELEBRACIONES EN EL CENTRO HISTÓRICO
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Celebraciones inolvidables con el Zócalo como escenario
+            </h2>
+          </div>
+
+          <!-- Clean 3-row specification list with 1px dividers -->
+          <div class="border-y border-outline divide-y divide-outline">
+            <div class="py-gutter-md flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Salón Catedral &amp; Terraza</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+                Espacios versátiles para bodas íntimas, banquetes y reuniones ejecutivas de 10 hasta 100 invitados.
+              </p>
+            </div>
+            <div class="py-gutter-md flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Banquetería de Autor</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+                Menús personalizados creados por el chef Pepe Salinas y el equipo culinario de Balcón del Zócalo.
+              </p>
+            </div>
+            <div class="py-gutter-md flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Atención Central Integral</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-secondary text-pretty">
+                Coordinación personalizada, tarifas preferenciales de hospedaje, estacionamiento y concierge 24 horas.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA Row -->
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#whatsapp-concierge" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded-sm font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md">Cotizar Evento</span>
+            </a>
+            <a href="#whatsapp-concierge" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary-hover underline underline-offset-4 transition-colors duration-state-change">
+              Descargar Brochure de Eventos →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHATSAPP DIRECT CONCIERGE SECTION -->
+    <section id="whatsapp-concierge" class="bg-surface py-section-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="border-y border-outline py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+              ATENCIÓN INMEDIATA · CONCIERGE DIGITAL
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              ¿Prefieres asistencia personalizada para tu reserva o evento?
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary max-w-2xl text-pretty">
+              Nuestro equipo responde en menos de 5 minutos vía WhatsApp para tarifas grupales, solicitudes especiales o reservas directas.
+            </p>
+          </div>
+
+          <!-- Right Column -->
+          <div class="lg:col-span-5 flex flex-col lg:items-end gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="https://wa.me/525528594982" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary hover:bg-on-surface text-on-secondary px-gutter-xl py-4 rounded-sm font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Iniciar Chat en WhatsApp →</span>
+            </a>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-secondary">
+              LÍNEA DIRECTA: +52 55 2859 4982 · DISPONIBLE 24/7
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. MINIMALIST ARCHITECTURAL FOOTER -->
+  <footer id="ubicacion" class="bg-surface-dark text-on-surface-dark border-t border-ink-secondary/30">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-section-md">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-ink-secondary/30">
+        <!-- Col 1: Brand & Address -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-dark">Hotel Zócalo Central</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-dark-muted max-w-xs text-pretty">
+            Av. 5 de Mayo 61, Centro Histórico, Cuauhtémoc, 06000 Ciudad de México, CDMX
+          </p>
+          <a href="tel:+525551305130" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-dark hover:text-ink-dark-muted tabular-nums">
+            +52 55 5130 5130
+          </a>
+        </div>
+
+        <!-- Col 2: Estancia -->
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted mb-1">Estancia</h3>
+          <a href="#habitaciones" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Habitaciones</a>
+          <a href="#reservar" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Ofertas Directas</a>
+          <a href="#gastronomia" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Amenidades</a>
+          <a href="#whatsapp-concierge" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Facturación</a>
+        </div>
+
+        <!-- Col 3: Experiencias -->
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted mb-1">Experiencias</h3>
+          <a href="#gastronomia" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Balcón del Zócalo</a>
+          <a href="#gastronomia" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Café Central 24h</a>
+          <a href="#eventos" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Salón Catedral &amp; Eventos</a>
+          <a href="#whatsapp-concierge" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-dark hover:text-ink-dark-muted transition-colors duration-state-change">Contacto</a>
+        </div>
+
+        <!-- Col 4: Newsletter Exclusivo -->
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted mb-1">Newsletter Exclusivo</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-dark-muted">
+            Invitaciones a cenas de temporada, catas y tarifas preferenciales.
+          </p>
+          <form onsubmit="event.preventDefault(); this.querySelector(&#39;button span&#39;).textContent=&#39;Suscrito ✓&#39;;" class="flex border border-ink-secondary/50 rounded-sm overflow-hidden mt-1">
+            <label for="newsletter-email" class="sr-only">Correo electrónico</label>
+            <input id="newsletter-email" type="email" required placeholder="tu@correo.com" class="w-full bg-transparent border-0 px-3 py-2.5 font-body text-body-sm text-on-surface-dark placeholder:text-ink-dark-muted/70 focus:ring-0">
+            <button type="submit" class="bg-primary hover:bg-primary-hover text-on-primary px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md">Suscribirse</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted">
+          © 2026 HOTEL ZÓCALO CENTRAL · CENTRO HISTÓRICO, CIUDAD DE MÉXICO
+        </span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-ink-dark-muted">
+          EDIFICIO HISTÓRICO 1890 · HOSPITALIDAD CENTRAL
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Floating WhatsApp Quick-Chat Button -->
+  <a href="https://wa.me/525528594982" target="_blank" rel="noopener noreferrer" aria-label="Chat rápido por WhatsApp con Concierge" class="fixed bottom-gutter-lg right-gutter-lg z-50 inline-flex items-center gap-gutter-sm bg-secondary hover:bg-on-surface text-on-secondary border border-outline/30 px-gutter-md py-3 rounded-sm font-mono text-mono-xs uppercase transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-base" aria-hidden="true">chat</span>
+    <span>WhatsApp 24/7</span>
+  </a>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.room-tab');
+      const cards = document.querySelectorAll('.room-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-room-filter');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-on-surface', active);
+            t.classList.toggle('text-surface', active);
+            t.classList.toggle('bg-surface', !active);
+            t.classList.toggle('text-ink-secondary', !active);
+          });
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-room-category');
+            const show = filter === 'todas' || cat === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
